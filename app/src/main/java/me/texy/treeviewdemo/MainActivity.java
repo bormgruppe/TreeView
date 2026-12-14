@@ -3,9 +3,9 @@ package me.texy.treeviewdemo;
 import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
-import android.support.annotation.NonNull;
-import android.support.v7.app.AppCompatActivity;
-import android.support.v7.widget.Toolbar;
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
@@ -48,28 +48,21 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        switch (item.getItemId()) {
-            case R.id.select_all:
-                treeView.selectAll();
-                break;
-            case R.id.deselect_all:
-                treeView.deselectAll();
-                break;
-            case R.id.expand_all:
-                treeView.expandAll();
-                break;
-            case R.id.collapse_all:
-                treeView.collapseAll();
-                break;
-            case R.id.expand_level:
-                treeView.expandLevel(1);
-                break;
-            case R.id.collapse_level:
-                treeView.collapseLevel(1);
-                break;
-            case R.id.show_select_node:
-                Toast.makeText(getApplication(), getSelectedNodes(), Toast.LENGTH_LONG).show();
-                break;
+        int itemId = item.getItemId();
+        if (itemId == R.id.select_all) {
+            treeView.selectAll();
+        } else if (itemId == R.id.deselect_all) {
+            treeView.deselectAll();
+        } else if (itemId == R.id.expand_all) {
+            treeView.expandAll();
+        } else if (itemId == R.id.collapse_all) {
+            treeView.collapseAll();
+        } else if (itemId == R.id.expand_level) {
+            treeView.expandLevel(1);
+        } else if (itemId == R.id.collapse_level) {
+            treeView.collapseLevel(1);
+        } else if (itemId == R.id.show_select_node) {
+            Toast.makeText(getApplication(), getSelectedNodes(), Toast.LENGTH_LONG).show();
         }
         return super.onOptionsItemSelected(item);
     }
